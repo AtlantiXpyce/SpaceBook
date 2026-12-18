@@ -2,9 +2,14 @@ package com.atlantixpyce.spacebook.booking;
 
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
+
+import jakarta.persistence.LockModeType;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
@@ -15,5 +20,26 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
           and b.startAt < :end and b.endAt > :start
         """)
     boolean existsOverlapping(Long resourceId, Instant start, Instant end, Collection<BookingStatus> statuses);
+
+    // Bloquea la fila de la reserva
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select b from Booking b where b.id = :id")
+    Optional<Booking> findByIdForUpdate(Long id);
+
+    // "join fetch" carga el recurso en la misma consulta: evita el problema N+1
+    @Query("""
+        select b from Booking b join fetch b.resource
+        where b.user.id = :userId
+        order by b.startAt desc
+        """)
+    List<Booking> findAllByUserWithResource(Long userId);
+
+    @Query("""
+        select b from Booking b
+        where b.resource.id = :resourceId
+        and b.status in :statuses
+        and b.startAt < :to and b.endAt > :from
+        """)
+    List<Booking> findOverlapping(Long resourceId, Instant from, Instant to, Collection<BookingStatus> statuses);
 
 }

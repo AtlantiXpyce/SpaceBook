@@ -36,10 +36,15 @@ public class GlobalExceptionHandler {
         return p;
     }
 
+    @ExceptionHandler(ForbiddenException.class)
+    ProblemDetail handleForbidden(ForbiddenException ex) {
+        return problem(HttpStatus.FORBIDDEN, "FORBIDDEN", ex.getMessage());
+    }
+
     private ProblemDetail problem(HttpStatus status, String code, String detail) {
         ProblemDetail p = ProblemDetail.forStatusAndDetail(status, detail);
         p.setProperty("code", code);
         return p;
     }
-    
+
 }
