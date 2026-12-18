@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/spacebook
+    url: jdbc:postgresql://localhost:5433/spacebook
     username: spacebook
     password: spacebook
   jpa:
