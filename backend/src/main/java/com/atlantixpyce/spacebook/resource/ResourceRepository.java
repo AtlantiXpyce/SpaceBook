@@ -1,5 +1,6 @@
 package com.atlantixpyce.spacebook.resource;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -14,4 +15,5 @@ public interface ResourceRepository extends JpaRepository<Resource, Long> {
     @Query("select r from Resource r where r.id = :id")
     Optional<Resource> findByIdForUpdate(Long id);
     
+    List<Resource> findByActiveTrueOrderByNameAsc();
 }
