@@ -1,3 +1,5 @@
+name: spacebook
+
 services:
   db:
     image: postgres:16
@@ -5,7 +7,7 @@ services:
       POSTGRES_DB: spacebook
       POSTGRES_USER: spacebook
       POSTGRES_PASSWORD: spacebook
-    ports: ["5432:5432"]
+    ports: ["5433:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
 volumes:
   pgdata:
