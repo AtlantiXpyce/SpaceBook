@@ -78,7 +78,7 @@ public class BookingService {
             throw new ConflictException("SLOT_BLOCKED", "The selected time is blocked");
         }
 
-        // Solapamiento con reservas activas (fiable gracias al bloqueo del paso 2)
+        // Solapamiento con reservas activas
         if (bookings.existsOverlapping(resource.getId(), req.startAt(), req.endAt(), BookingStatus.ACTIVE)) {
             throw new ConflictException("BOOKING_CONFLICT", "The selected time is already booked");
         }
