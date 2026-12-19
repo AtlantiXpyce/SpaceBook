@@ -38,5 +38,12 @@ public class User {
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
     public Role getRole() { return role; }
-    
+
+    public static User newUser(String email, String passwordHash) {
+        User u = new User();
+        u.email = email;
+        u.passwordHash = passwordHash;
+        u.role = Role.ROLE_USER;
+        return u;
+    }
 }
