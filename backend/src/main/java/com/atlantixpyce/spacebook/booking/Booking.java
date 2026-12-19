@@ -101,10 +101,12 @@ public class Booking {
 
     public Long getId() { return id; }
     public Resource getResource() { return resource; }
+    public User getUser() { return user; }
     public Instant getStartAt() { return startAt; }
     public Instant getEndAt() { return endAt; }
     public BookingStatus getStatus() { return status; }
     public BigDecimal getTotalPrice() { return totalPrice; }
     public Instant getExpiresAt() { return expiresAt; }
+    public String getCancelReason() { return cancelReason; }
     
 }

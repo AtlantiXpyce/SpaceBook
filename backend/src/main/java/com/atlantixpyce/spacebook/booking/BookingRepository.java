@@ -21,12 +21,10 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         """)
     boolean existsOverlapping(Long resourceId, Instant start, Instant end, Collection<BookingStatus> statuses);
 
-    // Bloquea la fila de la reserva
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select b from Booking b where b.id = :id")
     Optional<Booking> findByIdForUpdate(Long id);
 
-    // "join fetch" carga el recurso en la misma consulta: evita el problema N+1
     @Query("""
         select b from Booking b join fetch b.resource
         where b.user.id = :userId
@@ -41,5 +39,13 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         and b.startAt < :to and b.endAt > :from
         """)
     List<Booking> findOverlapping(Long resourceId, Instant from, Instant to, Collection<BookingStatus> statuses);
+
+    @Query("""
+        select b from Booking b join fetch b.resource join fetch b.user
+        where b.status in :statuses
+        and b.startAt < :to and b.endAt > :from
+        order by b.startAt, b.id
+        """)
+    List<Booking> findAllInRange(Instant from, Instant to, Collection<BookingStatus> statuses);
 
 }

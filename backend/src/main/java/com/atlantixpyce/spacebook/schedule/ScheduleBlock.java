@@ -45,7 +45,18 @@ public class ScheduleBlock {
 
     protected ScheduleBlock() {}
 
+    public static ScheduleBlock create(Resource resource, Instant start, Instant end, String reason, User createdBy) {
+        ScheduleBlock b = new ScheduleBlock();
+        b.resource = resource;
+        b.startAt = start;
+        b.endAt = end;
+        b.reason = reason;
+        b.createdBy = createdBy;
+        return b;
+    }
+
     public Long getId() { return id; }
+    public Resource getResource() { return resource; }
     public Instant getStartAt() { return startAt; }
     public Instant getEndAt() { return endAt; }
     public String getReason() { return reason; }

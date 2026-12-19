@@ -21,4 +21,11 @@ public interface ScheduleBlockRepository extends JpaRepository<ScheduleBlock, Lo
         and s.startAt < :to and s.endAt > :from
         """)
     List<ScheduleBlock> findOverlapping(Long resourceId, Instant from, Instant to);
+
+    @Query("""
+        select s from ScheduleBlock s join fetch s.resource
+        where s.startAt < :to and s.endAt > :from
+        order by s.startAt, s.id
+        """)
+    List<ScheduleBlock> findAllInRange(Instant from, Instant to);
 }
