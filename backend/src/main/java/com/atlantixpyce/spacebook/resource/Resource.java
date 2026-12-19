@@ -45,11 +45,26 @@ public class Resource {
 
     protected Resource() {}
 
+    public static Resource create(String name, ResourceType type, int capacity, BigDecimal hourlyRate) {
+        Resource r = new Resource();
+        r.update(name, type, capacity, hourlyRate, true);
+        return r;
+    }
+
+    public void update(String name, ResourceType type, int capacity, BigDecimal hourlyRate, boolean active) {
+        this.name = name;
+        this.type = type;
+        this.capacity = capacity;
+        this.hourlyRate = hourlyRate;
+        this.active = active;
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public ResourceType getType() { return type; }
     public int getCapacity() { return capacity; }
     public BigDecimal getHourlyRate() { return hourlyRate; }
     public boolean isActive() { return active; }
+    public Long getVersion() { return version; }
 
 }
